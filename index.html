@@ -17,7 +17,7 @@
             <div class="image-display">
                 <div class="random-image">
                     <p id="imageLoadingMessage" role="status">Loading image...</p>
-                    <img id="randomImage" alt="Random Image" hidden>
+                    <img id="randomImage" src="" alt="Random Image" hidden>
                 </div>
             </div>
             <div class="next-image">
@@ -31,7 +31,7 @@
                 <h2>Assign Image to an Email</h2>
                 <div class="email-input-box">
                     <label for="emailInput">Email address</label>
-                    <input type="email" placeholder="Enter Email..." id="emailInput" required>
+                    <input type="email" pattern=".+@.+\..+" placeholder="Enter Email..." id="emailInput" required>
                 </div>
                 <button id="submitButton" type="button">Add Image</button>
                 <p id="duplicateMessage" role="alert" hidden>The Image is already assigned to that Email.</p>
