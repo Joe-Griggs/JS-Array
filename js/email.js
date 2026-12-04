@@ -7,6 +7,7 @@ const nextImageButton = document.querySelector('#nextImageButton');
 const noImagesMessage = document.querySelector('#noImagesMessage');
 const imageLoadingMessage = document.querySelector('#imageLoadingMessage');
 const duplicateMessage = document.querySelector('#duplicateMessage');
+const emailValidationMessage = document.querySelector('#emailValidationMessage');
 
 const collectionsStorageKey = 'image-assignment-collections'; // Keep saved collections under a consistent browser-storage key.
 const collections = loadCollections(); // Restore this browser's saved collections when the page starts.
@@ -62,15 +63,24 @@ emailInput.addEventListener('blur', () => {
     if (emailInput.value === '') {
         emailInput.placeholder = defaultPlaceholder;
     }
+
 });
 
 emailInput.addEventListener('input', () => {
     duplicateMessage.hidden = true;
+    if (emailInput.validity.valid) {
+        emailValidationMessage.hidden = true;
+    }
 });
 
 submitButton.addEventListener('click', () => {
-    if (!emailInput.reportValidity()) return;
+    if (!emailInput.checkValidity()) {
+        emailValidationMessage.hidden = false;
+        emailInput.focus();
+        return;
+    }
 
+    emailValidationMessage.hidden = true;
     const email = emailInput.value.trim().toLowerCase();
     let collection = collections.find(collection => collection.email === email);
 
